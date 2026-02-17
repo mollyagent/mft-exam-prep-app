@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MFT Exam Prep</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>AMFTRB MFT Exam Prep</h1>
+    <p class="tagline">Daily study companion for the national MFT exam</p>
+    <nav class="top-nav">
+      <button data-view="home" class="nav-btn active">Home</button>
+      <button data-view="flashcards" class="nav-btn">Flashcards</button>
+      <button data-view="quiz" class="nav-btn">Practice Quiz</button>
+      <button data-view="mock" class="nav-btn">Mock Exam</button>
+      <button data-view="guide" class="nav-btn">Study Guide</button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- Home / Dashboard -->
+    <section id="view-home" class="view active">
+      <h2>Dashboard</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Questions Answered</h3>
+          <p id="stat-total-answered" class="stat-number">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Overall Accuracy</h3>
+          <p id="stat-overall-accuracy" class="stat-number">0%</p>
+        </div>
+        <div class="stat-card">
+          <h3>Flashcards Mastered</h3>
+          <p id="stat-cards-mastered" class="stat-number">0</p>
+        </div>
+      </div>
+
+      <section class="domain-progress">
+        <h3>Per-Domain Accuracy</h3>
+        <div id="domain-progress-list"></div>
+      </section>
+
+      <section class="quick-actions">
+        <h3>Jump Back In</h3>
+        <div class="quick-buttons">
+          <button class="primary" data-view-target="flashcards">Study Flashcards</button>
+          <button class="primary" data-view-target="quiz">10-Question Quiz</button>
+          <button class="secondary" data-view-target="mock">Start Mock Exam</button>
+          <button class="secondary" data-view-target="guide">Open Study Guide</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Flashcards -->
+    <section id="view-flashcards" class="view">
+      <div class="view-header">
+        <h2>Flashcards</h2>
+        <p>Tap to flip. Mark cards as mastered or for review.</p>
+      </div>
+      <div class="control-row">
+        <label>
+          Category:
+          <select id="flashcard-filter"></select>
+        </label>
+        <button id="flashcard-shuffle" class="secondary">Shuffle</button>
+      </div>
+
+      <div id="flashcard-container" class="flashcard-container">
+        <div id="flashcard" class="flashcard">
+          <div id="flashcard-front" class="flashcard-face front"></div>
+          <div id="flashcard-back" class="flashcard-face back"></div>
+        </div>
+      </div>
+
+      <div class="flashcard-controls">
+        <button id="flashcard-prev" class="secondary">Previous</button>
+        <button id="flashcard-flip" class="primary">Flip</button>
+        <button id="flashcard-next" class="secondary">Next</button>
+      </div>
+
+      <div class="flashcard-status">
+        <button id="flashcard-got-it" class="success">Got it</button>
+        <button id="flashcard-review" class="warning">Review again</button>
+        <span id="flashcard-status-label" class="status-label"></span>
+      </div>
+    </section>
+
+    <!-- Practice Quiz -->
+    <section id="view-quiz" class="view">
+      <div class="view-header">
+        <h2>Practice Quiz</h2>
+        <p>Immediate feedback with brief rationales.</p>
+      </div>
+      <div id="quiz-setup" class="card">
+        <div class="control-row">
+          <label>
+            Domain:
+            <select id="quiz-domain"></select>
+          </label>
+          <label>
+            Number of questions:
+            <select id="quiz-count">
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+        </div>
+        <button id="quiz-start" class="primary">Start Quiz</button>
+      </div>
+
+      <div id="quiz-session" class="card hidden">
+        <div class="quiz-header-row">
+          <span id="quiz-progress"></span>
+          <span id="quiz-domain-label" class="pill"></span>
+        </div>
+        <h3 id="quiz-question-text"></h3>
+        <ul id="quiz-options" class="options-list"></ul>
+        <div id="quiz-feedback" class="quiz-feedback"></div>
+        <div class="quiz-controls">
+          <button id="quiz-prev" class="secondary">Previous</button>
+          <button id="quiz-next" class="secondary">Next</button>
+          <button id="quiz-end" class="text">End Quiz</button>
+        </div>
+      </div>
+
+      <div id="quiz-summary" class="card hidden"></div>
+    </section>
+
+    <!-- Mock Exam -->
+    <section id="view-mock" class="view">
+      <div class="view-header">
+        <h2>Mock Exam</h2>
+        <p>Simulate timed exam conditions. No feedback until the end.</p>
+      </div>
+      <div id="mock-setup" class="card">
+        <div class="control-row">
+          <label>
+            Exam length:
+            <select id="mock-length">
+              <option value="25">25 questions</option>
+              <option value="50">50 questions</option>
+              <option value="100">100 questions</option>
+            </select>
+          </label>
+          <label>
+            Time limit:
+            <select id="mock-time">
+              <option value="30">30 minutes</option>
+              <option value="60">60 minutes</option>
+              <option value="120">120 minutes</option>
+            </select>
+          </label>
+        </div>
+        <button id="mock-start" class="primary">Start Mock Exam</button>
+      </div>
+
+      <div id="mock-session" class="card hidden">
+        <div class="mock-header-row">
+          <span id="mock-progress"></span>
+          <span id="mock-domain-label" class="pill"></span>
+          <span id="mock-timer" class="timer"></span>
+        </div>
+        <h3 id="mock-question-text"></h3>
+        <ul id="mock-options" class="options-list"></ul>
+        <div class="mock-controls">
+          <button id="mock-prev" class="secondary">Previous</button>
+          <button id="mock-next" class="secondary">Next</button>
+          <button id="mock-flag" class="text">Flag for review</button>
+          <button id="mock-submit" class="danger">Submit Exam</button>
+        </div>
+        <div id="mock-flag-note" class="flag-note hidden">This question is flagged. You'll be reminded before submitting.</div>
+      </div>
+
+      <div id="mock-summary" class="card hidden"></div>
+    </section>
+
+    <!-- Study Guide -->
+    <section id="view-guide" class="view">
+      <div class="view-header">
+        <h2>Study Guide</h2>
+        <p>High-yield summaries aligned with AMFTRB domains.</p>
+      </div>
+      <div id="study-guide"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>For study support only. This tool is not affiliated with AMFTRB or AAMFT.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
